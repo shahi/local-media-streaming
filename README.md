@@ -4,6 +4,22 @@ A private streaming site for the films and series already on your Windows PC. Ad
 
 Your films stay on your PC and are only ever read, never changed.
 
+## Screenshots
+
+The titles, artwork and names below are made up for this demo.
+
+![Home](docs/screenshots/home.jpg)
+
+| Movies | A film |
+|---|---|
+| ![Movies](docs/screenshots/movies.jpg) | ![Film page](docs/screenshots/film.jpg) |
+| **Player** | **Series** |
+| ![Player](docs/screenshots/player.jpg) | ![Series page](docs/screenshots/series.jpg) |
+| **Documentaries** | **Light theme** |
+| ![Documentaries](docs/screenshots/documentaries.jpg) | ![Light theme](docs/screenshots/light.jpg) |
+| **Adding your folders** | |
+| ![Settings with folders](docs/screenshots/add-folder.jpg) | |
+
 ## What you need
 - Windows 10 or 11
 - [Node.js](https://nodejs.org) 18 or newer and [FFmpeg](https://ffmpeg.org) (Setup installs both)
