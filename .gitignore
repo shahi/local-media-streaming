@@ -1,0 +1,7 @@
+# your library, watch history, keys and passwords
+data/
+# posters and video info made while running
+cache/
+config.json
+*.log
+*.lnk
