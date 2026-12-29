@@ -1,4 +1,4 @@
-// Home Cinema: a local, offline streaming dashboard for your own movie folder.
+// Local Media Streaming: a local, offline streaming dashboard for your own movie folder.
 // No dependencies. Needs Node 18+ and ffmpeg/ffprobe on PATH (or FFMPEG_DIR).
 'use strict';
 const http = require('http');
@@ -651,7 +651,7 @@ const Subs = (() => {
   }
 
   async function api(method, p, body, useToken) {
-    const headers = { 'Api-Key': settings.osApiKey, 'User-Agent': 'HomeCinema v1.0', Accept: 'application/json' };
+    const headers = { 'Api-Key': settings.osApiKey, 'User-Agent': 'LocalMediaStreaming v1.0', Accept: 'application/json' };
     if (body) headers['Content-Type'] = 'application/json';
     if (useToken && token) headers.Authorization = 'Bearer ' + token;
     const r = await fetch(apiBase + p, { method, headers, body: body ? JSON.stringify(body) : undefined, signal: AbortSignal.timeout(30000) });
@@ -965,7 +965,7 @@ async function handle(req, res) {
     if (parts[0] !== 'api') return serveStatic(url.pathname, res);
     const store = People.fromRequest(req);
     const route = parts[1];
-    if (route === 'ping') return json(res, 200, { ok: true, app: 'home-cinema' });
+    if (route === 'ping') return json(res, 200, { ok: true, app: 'local-media-streaming' });
     if (route === 'library') { await ensureScan(url.searchParams.has('rescan')); const v = libraryView(store); if (req.isLan) v.folders = v.folders.map((f) => ({ name: f.name, type: f.type, connected: f.connected })); return json(res, 200, v); }
     if (route === 'folders') {
       if (req.method === 'POST') {
@@ -1166,7 +1166,7 @@ async function handle(req, res) {
 const server = http.createServer(handle);
 
 server.listen(PORT, HOST, async () => {
-  console.log(`Home Cinema running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  console.log(`Local Media Streaming running at http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
   await detectEncoder();
   console.log(`Converter: ${encoder.name}`);
   await Folders.start().catch((e) => console.error('[folders]', e));

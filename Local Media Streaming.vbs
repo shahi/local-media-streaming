@@ -1,4 +1,4 @@
-' Home Cinema launcher: starts the local server quietly (if not already running)
+' Local Media Streaming launcher: starts the local server quietly (if not already running)
 ' and opens the site in its own app-style window.
 Option Explicit
 Dim sh, fso, here, url, node, browser, i

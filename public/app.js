@@ -1,5 +1,5 @@
 'use strict';
-/* Home Cinema front end. Plain JS, no build step. */
+/* Local Media Streaming front end. Plain JS, no build step. */
 
 const $ = (s, r = document) => r.querySelector(s);
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -192,7 +192,7 @@ function glow(color) {
 function viewHome() {
   if (!S.lib.movies.length && !S.lib.series.length) {
     const has = (S.lib.folders || []).length;
-    return `<div class="empty"><strong>${has ? 'No videos found yet' : 'Welcome to Home Cinema'}</strong>${has ? 'Put films in one of your folders. They show up here by themselves.' : 'Add the folder where you keep your films. Nothing is uploaded or changed.'}
+    return `<div class="empty"><strong>${has ? 'No videos found yet' : 'Welcome to Local Media Streaming'}</strong>${has ? 'Put films in one of your folders. They show up here by themselves.' : 'Add the folder where you keep your films. Nothing is uploaded or changed.'}
       ${remote() ? '' : `<div class="row-btns"><button class="btn hot" data-folders>${has ? 'Manage folders' : 'Add a folder'}</button></div>`}</div>`;
   }
   const f = featured();
@@ -1121,7 +1121,7 @@ async function openSettings() {
       <h2 id="mTitle">Settings</h2>
       ${folderSettingsHtml()}
       <h3>English subtitles</h3>
-      <p class="lead">For films without English subtitles, Home Cinema downloads them from OpenSubtitles and lines them up with the film's audio.</p>
+      <p class="lead">For films without English subtitles, Local Media Streaming downloads them from OpenSubtitles and lines them up with the film's audio.</p>
       ${s.hasKey ? '' : `<ol class="steps">
         <li>Make a free account at <a href="https://www.opensubtitles.com/en/users/sign_up" target="_blank" rel="noopener">opensubtitles.com</a>.</li>
         <li>Open <a href="https://www.opensubtitles.com/en/consumers" target="_blank" rel="noopener">API consumers</a>, choose “New consumer”, give it any name and save.</li>

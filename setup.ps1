@@ -1,4 +1,4 @@
-# Installs what Home Cinema needs and puts a shortcut on the desktop. Safe to run again.
+# Installs what Local Media Streaming needs and puts a shortcut on the desktop. Safe to run again.
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Update-Path {
@@ -31,12 +31,12 @@ if ((Read-Host 'Install them? (Y/n)') -notmatch '^[nN]') {
 }
 
 $shell = New-Object -ComObject WScript.Shell
-$link = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Home Cinema.lnk'))
+$link = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Local Media Streaming.lnk'))
 $link.TargetPath = 'wscript.exe'
-$link.Arguments = '"' + (Join-Path $here 'Home Cinema.vbs') + '"'
+$link.Arguments = '"' + (Join-Path $here 'Local Media Streaming.vbs') + '"'
 $link.WorkingDirectory = $here
 $link.IconLocation = (Join-Path $here 'public\icon.ico')
 $link.Save()
 
 Write-Host ''
-Write-Host 'Done. Double-click "Home Cinema" on the desktop.'
+Write-Host 'Done. Double-click "Local Media Streaming" on the desktop.'

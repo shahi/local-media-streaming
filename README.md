@@ -1,4 +1,4 @@
-# Home Cinema
+# Local Media Streaming
 
 A private streaming site for the films and series already on your Windows PC. Add a folder, and you get posters, stories, resume, subtitles and stats in your browser. No account, no cloud, no npm packages.
 
@@ -12,8 +12,8 @@ Your films stay on your PC and are only ever read, never changed.
 
 ## Install
 1. On this page click **Code → Download ZIP**.
-2. Right-click the ZIP, choose **Properties**, tick **Unblock**, click OK. Then **Extract All** to a place where it can stay, for example `C:\HomeCinema`.
-3. Double-click **Setup.bat** and follow the questions. It installs what is missing with `winget` and puts a **Home Cinema** shortcut on the desktop. Windows may ask you to allow an install.
+2. Right-click the ZIP, choose **Properties**, tick **Unblock**, click OK. Then **Extract All** to a place where it can stay, for example `C:\LocalMediaStreaming`.
+3. Double-click **Setup.bat** and follow the questions. It installs what is missing with `winget` and puts a **Local Media Streaming** shortcut on the desktop. Windows may ask you to allow an install.
 4. Restart the PC once, so Windows notices the new programs.
 
 If you prefer to install by hand:
@@ -25,14 +25,14 @@ winget install Python.Python.3.12
 py -m pip install --user ffsubsync
 ```
 
-Then double-click `Home Cinema.vbs`.
+Then double-click `Local Media Streaming.vbs`.
 
 ## First start
-1. Double-click **Home Cinema** on the desktop. It starts a small server in the background and opens the site.
+1. Double-click **Local Media Streaming** on the desktop. It starts a small server in the background and opens the site.
 2. Click **Add a folder**, then **Add movie or series folder**, and pick the folder with your films. Add as many as you like, including folders on an external disk.
 3. Wait while it reads your films. Posters appear one by one.
 
-To stop it, double-click `Stop Home Cinema.vbs`. Leaving it running is fine.
+To stop it, double-click `Stop Local Media Streaming.vbs`. Leaving it running is fine.
 
 ## How to arrange your files
 Nothing special is needed for films. Names like `Film Name (2019).mkv` or a folder per film give the best poster matches.
@@ -60,7 +60,7 @@ Add a folder on the disk like any other folder. It appears while the disk is plu
 
 ## English subtitles (automatic, optional)
 1. Make a free account at [opensubtitles.com](https://www.opensubtitles.com), open **API consumers → New consumer**, and copy the API key.
-2. In Home Cinema click the gear (top right), paste the key and save.
+2. In Local Media Streaming click the gear (top right), paste the key and save.
 
 Films without English subtitles then get them downloaded. Series episodes are fetched when you play them. If one is a little off, use **CC → Timing** in the player.
 
@@ -99,7 +99,7 @@ Off by default. **Settings → Watch on a phone or TV**: choose a PIN, then open
 
 ## Moving to another PC, updating
 Everything you made is in the `data` folder.
-- **New PC:** install as above, then copy your old `data` folder into the new Home Cinema folder before starting. Folders that are in a different place on the new PC must be added again.
+- **New PC:** install as above, then copy your old `data` folder into the new Local Media Streaming folder before starting. Folders that are in a different place on the new PC must be added again.
 - **Update:** replace all files with the new version and keep your `data` folder.
 
 ## Problems
@@ -109,7 +109,7 @@ Everything you made is in the `data` folder.
 | No films appear | Check the folder under Settings. Video types: mp4, m4v, mkv, avi, mov, webm, wmv, flv, ts, mpg, mpeg, divx |
 | A film will not play | Check that `ffmpeg -version` works in a new terminal |
 | Wrong poster | Open the film, **Details → Wrong film? Fix it** |
-| Port 8795 is taken | Create `config.json` with `{ "port": 8800 }` and change the address in `Home Cinema.vbs` |
+| Port 8795 is taken | Create `config.json` with `{ "port": 8800 }` and change the address in `Local Media Streaming.vbs` |
 
 ## Limits
 - Windows only.
@@ -118,7 +118,7 @@ Everything you made is in the `data` folder.
 ## Credits and legal
 Posters and film details come from [Cinemeta](https://www.stremio.com), [Wikidata](https://www.wikidata.org), [Wikipedia](https://www.wikipedia.org) and [TVmaze](https://www.tvmaze.com). Subtitles come from [OpenSubtitles](https://www.opensubtitles.com). This project is not affiliated with any of them, and their content belongs to its owners.
 
-Home Cinema plays files you already have. It does not download or share films. Use it only with films you have the right to watch.
+Local Media Streaming plays files you already have. It does not download or share films. Use it only with films you have the right to watch.
 
 ## License
 [MIT](LICENSE)

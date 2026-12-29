@@ -283,7 +283,7 @@ function wireFolderSettings() {
 function extraSettingsHtml(s) {
   const l = s.lan || {};
   return `<h3>Watch on a phone or TV</h3>
-    <p class="lead">Devices on your Wi-Fi can open Home Cinema in a browser after typing a PIN. This PC must be on.</p>
+    <p class="lead">Devices on your Wi-Fi can open Local Media Streaming in a browser after typing a PIN. This PC must be on.</p>
     <form id="lanForm" class="inline"><input type="password" id="lanPin" inputmode="numeric" maxlength="8" autocomplete="new-password" placeholder="${l.hasPin ? 'New PIN (optional)' : 'Choose a PIN, 4 to 8 digits'}" aria-label="PIN">
       <button class="btn ${l.on ? 'line' : 'hot'}">${l.on ? 'Change PIN' : 'Turn on'}</button>${l.on ? '<button class="btn line" type="button" id="lanOff">Turn off</button>' : ''}</form>
     <div id="lanMsg">${l.running ? `<p class="form-ok">On. Open this on the phone or TV: ${l.urls.map((u) => `<b class="url">${esc(u)}</b>`).join(' or ') || 'no Wi-Fi address found'}</p><p class="lead">If it does not open, Windows Firewall is asking about Node.js: allow it on private networks.</p>` : l.error ? `<p class="form-err">${esc(l.error)}</p>` : ''}</div>
