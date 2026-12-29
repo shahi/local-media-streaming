@@ -2,6 +2,8 @@
 
 A private streaming site for the films and series already on your Windows PC. Add a folder, and you get posters, stories, resume, subtitles and stats in your browser. No account, no cloud, no npm packages.
 
+Created by [Faysal Shahi](https://github.com/shahi).
+
 Your films stay on your PC and are only ever read, never changed.
 
 ## Screenshots
